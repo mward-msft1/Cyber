@@ -1,0 +1,13 @@
+agents:
+  - name: support
+    scopes: [tickets:read]
+    tools:
+      - name: lookup_ticket
+        inputSchema:
+          type: object
+          properties:
+            ticket:
+              type: string
+              pattern: '^TKT-[0-9]+$'
+          required: [ticket]
+          additionalProperties: false
