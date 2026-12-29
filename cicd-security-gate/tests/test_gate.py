@@ -305,6 +305,15 @@ agents:
         self.assertIn("persist-credentials: false", workflow)
         self.assertIn('test "$(git -C candidate rev-parse HEAD)" = "$HEAD_SHA"', workflow)
 
+    def test_github_annotation_data_and_property_escaping(self):
+        result = {"scanned": [], "findings": [{"severity": "high", "rule": "SHELL_INPUT",
+                  "path": "folder/a,b:c.json", "target": "tools.shell", "message": "alpha: beta, gamma"}],
+                  "suppressed": [], "fail_on": "high", "warnings": []}
+        output = gate.render(result, "github")
+        self.assertIn("file=folder/a%2Cb%3Ac.json", output)
+        self.assertIn("tools.shell: alpha: beta, gamma", output)
+        self.assertNotIn("%3A beta%2C gamma", output)
+
     def test_root_and_gate_documentation_links(self):
         import re
         for document in (ROOT.parent / "README.md", ROOT / "README.md", ROOT / "CUSTOMER-INPUTS.md", ROOT / "LINKEDIN.md"):

@@ -852,15 +852,16 @@ def render(result, format_name):
     if format_name == "json":
         return json.dumps(result, indent=2, sort_keys=True)
     if format_name == "github":
-        def escape(value):
-            return str(value).replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A").replace(":", "%3A").replace(",", "%2C")
+        def escape(value, property_value=False):
+            value = str(value).replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+            return value.replace(":", "%3A").replace(",", "%2C") if property_value else value
         lines = []
         for item in result["findings"]:
             level = "error" if LEVELS[item["severity"]] >= 3 else "warning" if LEVELS[item["severity"]] >= 2 else "notice"
-            lines.append(f"::{level} file={escape(item['path'])},line=1,title={escape(item['rule'])}::{escape(item['target'])}: {escape(item['message'])}")
+            lines.append(f"::{level} file={escape(item['path'], True)},line=1,title={escape(item['rule'], True)}::{escape(item['target'])}: {escape(item['message'])}")
         for item in result["suppressed"]:
             finding = item["finding"]
-            lines.append(f"::notice file={escape(finding['path'])},line=1,title=SUPPRESSED::{escape(finding['target'])}: {escape(finding['rule'])} ({escape(item['exception'])}, expires {escape(item['expires'])})")
+            lines.append(f"::notice file={escape(finding['path'], True)},line=1,title=SUPPRESSED::{escape(finding['target'])}: {escape(finding['rule'])} ({escape(item['exception'])}, expires {escape(item['expires'])})")
         lines.append(f"Gate: {len(result['scanned'])} manifest(s), {len(result['findings'])} finding(s), {len(result['suppressed'])} suppressed; fail_on={result['fail_on']}.")
         lines.extend(f"Warning: {str(warning).replace(chr(13), ' ').replace(chr(10), ' ')}" for warning in result["warnings"])
         return "\n".join(lines)
