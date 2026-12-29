@@ -1,0 +1,50 @@
+name: Agent security gate
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out trusted base policy and scanner
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: trusted
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Set up trusted Node.js 26.15.1
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version-file: trusted/cicd-security-gate/.nvmrc
+      - name: Verify exact Node.js 26.15.1
+        run: |
+          node --version
+          test "$(node -p 'process.versions.node')" = "26.15.1"
+      - name: Check out PR head for inspection only
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: refs/pull/${{ github.event.pull_request.number }}/head
+          path: candidate
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify exact head and fetch base for merge-base comparison
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          test "$(git -C candidate rev-parse HEAD)" = "$HEAD_SHA"
+          git -C candidate fetch --no-tags "$GITHUB_WORKSPACE/trusted" "$BASE_SHA"
+      - name: Scan changed manifests with trusted Python code and policy
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          python3 trusted/cicd-security-gate/gate.py \
+            --repo candidate \
+            --policy trusted/cicd-security-gate/policy.json \
+            --pr-base "$BASE_SHA" \
+            --format github
