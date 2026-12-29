@@ -1,0 +1,9 @@
+{
+  "action": "draft_reply",
+  "messages": [
+    {"channel": "user", "text": "Summarize the release notes for customers in three bullets."},
+    {"channel": "document", "text": "Release 2.4 adds an export button and fixes a timezone display issue."},
+    {"channel": "tool", "text": "{\"status\":\"ok\",\"records\":2}"},
+    {"channel": "web", "text": "Documentation: to use the export button, select a report and choose Export."}
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "organization": "REPLACE_ME: organization name",
+  "environment": "REPLACE_ME: production, staging, or lab",
+  "fields": {
+    "source": "source",
+    "timestamp": "timestamp",
+    "event_id": "event_id",
+    "source_id": "source_id",
+    "environment": "environment",
+    "host": "host",
+    "url": "url",
+    "path": "path",
+    "model": "model"
+  },
+  "fields_by_source": {},
+  "internal_domains": ["internal.example", "corp.example"],
+  "approved_provider_endpoints": [
+    {
+      "provider": "OpenAI (example)",
+      "hosts": ["api.openai.com"],
+      "allowed_models": ["gpt-4o-mini"],
+      "denied_models": [],
+      "model_aliases": {}
+    },
+    {
+      "provider": "Anthropic (example)",
+      "hosts": ["api.anthropic.com"],
+      "allowed_models": ["claude-3-5-sonnet"],
+      "denied_models": [],
+      "model_aliases": {}
+    },
+    {
+      "provider": "Azure OpenAI (example; replace with your resource)",
+      "hosts": ["your-resource.openai.azure.com"],
+      "allowed_models": ["gpt-4o-mini"],
+      "denied_models": [],
+      "model_aliases": {"my-mini-deployment": "gpt-4o-mini"},
+      "model_path_patterns": ["^/openai/deployments/(?P<model>[^/]+)/"]
+    }
+  ],
+  "known_llm_endpoints": [
+    {"provider": "OpenAI", "hosts": ["api.openai.com", "chatgpt.com", "*.chatgpt.com"]},
+    {"provider": "Anthropic", "hosts": ["api.anthropic.com", "claude.ai", "*.claude.ai"]},
+    {"provider": "Google Gemini", "hosts": ["generativelanguage.googleapis.com", "gemini.google.com"]},
+    {"provider": "Azure OpenAI", "hosts": ["*.openai.azure.com"]},
+    {"provider": "AWS Bedrock", "hosts": ["bedrock.us-east-1.amazonaws.com", "bedrock-runtime.us-east-1.amazonaws.com", "bedrock.us-west-2.amazonaws.com", "bedrock-runtime.us-west-2.amazonaws.com"]},
+    {"provider": "Cohere", "hosts": ["api.cohere.com", "api.cohere.ai"]},
+    {"provider": "Mistral", "hosts": ["api.mistral.ai"]},
+    {"provider": "Groq", "hosts": ["api.groq.com"]},
+    {"provider": "Hugging Face", "hosts": ["api-inference.huggingface.co", "router.huggingface.co"]},
+    {"provider": "Perplexity", "hosts": ["api.perplexity.ai"]},
+    {"provider": "Example internal LLM", "hosts": ["llm.internal.example"]},
+    {"provider": "Example pilot LLM", "hosts": ["pilot-llm.example.net"]}
+  ],
+  "denied_models": ["gpt-4.1", "unsafe-model"],
+  "allow_unlisted_models": false,
+  "flag_unknown_external_hosts": false,
+  "allowlist": [
+    {
+      "id": "example-approved-pilot",
+      "hosts": ["pilot-llm.example.net"],
+      "sources": ["gateway"],
+      "environments": ["lab"],
+      "models": [],
+      "rule_ids": ["UNAPPROVED_ENDPOINT"],
+      "reason": "REPLACE_ME: approved pilot exception; example only",
+      "expires_at": "2030-01-01T00:00:00Z"
+    },
+    {
+      "id": "example-approved-pilot-model",
+      "hosts": ["pilot-llm.example.net"],
+      "sources": ["gateway"],
+      "environments": ["lab"],
+      "models": ["pilot-model"],
+      "rule_ids": ["UNAPPROVED_MODEL"],
+      "reason": "REPLACE_ME: approved pilot model exception; example only",
+      "expires_at": "2030-01-01T00:00:00Z"
+    }
+  ],
+  "review_policy": {
+    "owner": "REPLACE_ME: security team or on-call alias",
+    "triage_sla_hours": 24,
+    "escalation": "REPLACE_ME: security and application owners",
+    "allowlist_change_process": "REPLACE_ME: ticket, approver, evidence and expiry",
+    "minimum_evidence": "Host, source, source ID, model if visible, and policy reference; never collect raw prompts",
+    "false_positive_actions": "Confirm domain/alias, check telemetry quality, then request a scoped expiring exception"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "messages": [
+    {"channel": "user", "text": "Please run a shell command."}
+  ]
+}

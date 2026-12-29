@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "approved_tools": ["search_issues", "read_file", "lookup_ticket"],
+  "approved_scopes": ["repo:read", "issues:read", "tickets:read"],
+  "approved_url_hosts": ["api.example.com"],
+  "dangerous_permissions": ["admin", "admin:*", "shell", "execute", "delete:*", "secrets:*", "write:*"],
+  "sensitive_tool_patterns": ["shell", "exec", "execute", "command", "terminal", "delete*", "admin*", "*secret*", "*credential*", "*token*"],
+  "shell_parameter_patterns": ["shell", "command", "cmd", "script", "exec", "execute", "argv", "command_line", "shell_command"],
+  "network_parameter_patterns": ["url", "uri", "endpoint", "webhook", "callback_url", "base_url", "server_url"],
+  "severity": {
+    "SCOPE_WILDCARD": "high",
+    "SCOPE_NOT_APPROVED": "medium",
+    "DANGEROUS_PERMISSION": "high",
+    "TOOL_WILDCARD": "high",
+    "TOOL_NOT_APPROVED": "medium",
+    "SENSITIVE_TOOL": "high",
+    "SCHEMA_MISSING": "medium",
+    "SCHEMA_UNCONSTRAINED": "medium",
+    "SHELL_INPUT": "high",
+    "NETWORK_INPUT": "high",
+    "SCHEMA_REFERENCE_UNRESOLVED": "medium"
+  },
+  "fail_on": "high",
+  "exceptions": [
+    {
+      "id": "EXAMPLE-REPLACE-ME",
+      "rule": "TOOL_NOT_APPROVED",
+      "path": "examples/unsafe-agent.json",
+      "target": "tools.shell",
+      "owner": "replace-with-security-owner@example.com",
+      "expires": "2000-01-01",
+      "reason": "Illustrative expired entry; replace or remove before rollout."
+    }
+  ]
+}
