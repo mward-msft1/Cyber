@@ -1,0 +1,41 @@
+{
+  "name": "issue-triage",
+  "scopes": ["repo:read", "issues:read"],
+  "tools": [
+    {
+      "name": "search_issues",
+      "description": "Read-only issue lookup",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {"type": "string", "maxLength": 120},
+          "limit": {"type": "integer", "minimum": 1, "maximum": 20}
+        },
+        "required": ["query"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "read_file",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {"type": "string", "pattern": "^docs/[A-Za-z0-9_.-]+$"}
+        },
+        "required": ["path"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "lookup_ticket",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {"type": "string", "format": "uri", "pattern": "^https://api\\.example\\.com/"}
+        },
+        "required": ["url"],
+        "additionalProperties": false
+      }
+    }
+  ]
+}
