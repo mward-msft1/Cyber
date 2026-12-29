@@ -13,7 +13,7 @@ This is a template, not a claim that the bundled defaults approve your organizat
 | `policy.json` → `exceptions` | `[SECURITY OWNER / EXPIRY / REASON]` | Remove the expired example or replace it with a real owner, `YYYY-MM-DD`, and a narrowly scoped path/target. |
 | Customer repository | `[MANIFEST LOCATIONS]` | List folders, filenames or format exports that must be scanned. Pass them explicitly if generic. |
 | Customer GitHub repository | `[DEFAULT BRANCH / REQUIRED CHECK]` | The example uses the PR's base SHA; require job `gate` and protect workflow/policy edits. |
-| Customer workflow | `[APPROVED ACTION SHA / RUNNER]` | Review the pinned checkout/setup-node v5.0.0 SHAs and Node.js 24 standard; choose an approved Python 3.10+ runner. |
+| Customer workflow | `[APPROVED ACTION SHA / RUNNER]` | Review the pinned checkout v7.0.1/setup-node v7.2.0 SHAs and Node.js 26.15.1 standard; choose an approved Python 3.10+ runner. |
 | Customer security process | `[OWNERS / REVIEW CADENCE]` | Assign a security owner and policy/exception review cadence. |
 | Public sharing | `[YOUR REPOSITORY URL / LICENSE / ORGANIZATION]` | Link to your public copy and provide an appropriate license/attribution before publishing. |
 

@@ -1,0 +1,38 @@
+[
+  {
+    "agent": "support-agent",
+    "session_id": "session-fixture",
+    "tool": "lookup_ticket",
+    "phase": "decision",
+    "event_id": "fixture-decision-1",
+    "correlation_id": "fixture-call-1",
+    "timestamp_value": "2026-01-01T00:00:00Z",
+    "decision": {"status": "allow", "reason": "approved read-only lookup"},
+    "requested_arguments": {"ticket": "TKT-42", "nested": {"api_key": "synthetic-key", "limit": 2}}
+  },
+  {
+    "agent": "support-agent",
+    "session_id": "session-fixture",
+    "tool": "lookup_ticket",
+    "phase": "attempt",
+    "event_id": "fixture-attempt-1",
+    "correlation_id": "fixture-call-1",
+    "timestamp_value": "2026-01-01T00:00:01Z",
+    "executed": false,
+    "execution_authorized": true,
+    "requested_arguments": {"ticket": "TKT-42", "nested": {"api_key": "synthetic-key", "limit": 2}},
+    "executed_arguments": {"ticket": "TKT-42"}
+  },
+  {
+    "agent": "support-agent",
+    "session_id": "session-fixture",
+    "tool": "lookup_ticket",
+    "phase": "outcome",
+    "event_id": "fixture-outcome-1",
+    "correlation_id": "fixture-call-1",
+    "timestamp_value": "2026-01-01T00:00:02Z",
+    "outcome": "success",
+    "executed": true,
+    "result": {"ticket": "TKT-42", "status": "open"}
+  }
+]

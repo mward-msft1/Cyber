@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "organization": "[ORGANIZATION]",
+  "environment": "[ENVIRONMENT]",
+  "owner": "[SECURITY-OWNER]",
+  "file_mode": "0600",
+  "redact_fields": ["*email*", "*phone*", "mobile", "*ssn*", "address", "postal_address", "*credit_card*", "card_number", "dob", "date_of_birth", "first_name", "last_name", "full_name", "ip_address", "user_id", "*prompt*", "request_body", "response_body"],
+  "scrub_pii_patterns": true,
+  "capture_results": true,
+  "max_string_length": 4096,
+  "max_items": 100,
+  "max_depth": 20,
+  "signing": {
+    "enabled": false,
+    "key_env": "AUDIT_LOG_HMAC_KEY",
+    "key_file": null,
+    "key_id": "default"
+  }
+}
