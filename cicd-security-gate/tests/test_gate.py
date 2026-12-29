@@ -305,23 +305,24 @@ agents:
         self.assertIn("persist-credentials: false", workflow)
         self.assertIn('test "$(git -C candidate rev-parse HEAD)" = "$HEAD_SHA"', workflow)
 
-    def test_workflow_pins_node24_and_uses_trusted_version(self):
+    def test_workflow_pins_actions_and_uses_trusted_node26(self):
         workflow = (ROOT / ".github/workflows/security-gate.yml").read_text(encoding="utf-8")
-        checkout = "actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8"
-        setup = "actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444"
+        checkout = "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+        setup = "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce"
         self.assertEqual(workflow.count(checkout), 2)
         self.assertEqual(workflow.count(setup), 1)
         self.assertLess(workflow.index(checkout), workflow.index(setup))
         self.assertLess(workflow.index(setup), workflow.rindex(checkout))
         self.assertIn("node-version-file: trusted/cicd-security-gate/.nvmrc", workflow)
         self.assertIn("node --version", workflow)
-        self.assertIn("test \"$(node -p 'process.versions.node.split(\".\")[0]')\" = \"24\"", workflow)
+        self.assertIn("test \"$(node -p 'process.versions.node')\" = \"26.15.1\"", workflow)
         self.assertLess(workflow.index("node --version"), workflow.index("python3 trusted/cicd-security-gate/gate.py"))
-        self.assertEqual((ROOT / ".nvmrc").read_bytes(), b"24\n")
+        self.assertEqual((ROOT / ".nvmrc").read_bytes(), b"26.15.1\n")
         for path in (ROOT.parent / ".nvmrc", ROOT.parent / "shadow-ai-detector/.nvmrc",
-                     ROOT.parent / "prompt-injection-firewall/.nvmrc"):
+                     ROOT.parent / "prompt-injection-firewall/.nvmrc",
+                     ROOT.parent / "tamper-evident-audit-logger/.nvmrc"):
             if path.exists():
-                self.assertEqual(path.read_bytes(), b"24\n")
+                self.assertEqual(path.read_bytes(), b"26.15.1\n")
 
     def test_github_annotation_data_and_property_escaping(self):
         result = {"scanned": [], "findings": [{"severity": "high", "rule": "SHELL_INPUT",

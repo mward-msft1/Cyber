@@ -15,7 +15,7 @@ An offline, defensive Python 3.10+ project that flags unapproved LLM endpoints a
 2. Check Python: `python3 --version`. If `python3` is not available, try `python` (Windows: `py -3`). If the default is below 3.10, select an installed supported interpreter explicitly, such as `python3.13 --version`, and substitute that executable for `python3` in all commands.
 3. Inspect `shadow_detector.py`, `config/customer-config.json`, and the three JSONL files in `fixtures/`. The fixtures are synthetic and contain clearly marked fake prompt/query values to verify they do not leak.
 4. No third-party dependencies are used. The script does not resolve DNS, contact providers, fetch allowlists, or call LLM APIs.
-5. Node.js 24 is the standard for tooling and CI; it is optional for running these Python examples and tests. If you use nvm, run `nvm use` in this folder, then `node --version` to verify major version 24. No npm installation is needed.
+5. Node.js 26.15.1 (LTS) is the standard for tooling and CI; it is optional for running these Python examples and tests. If you use nvm, run `nvm use` in this folder, then `node --version` to verify `v26.15.1`. No npm installation is needed.
 
 ## 3. Run the baseline and alert scenarios
 

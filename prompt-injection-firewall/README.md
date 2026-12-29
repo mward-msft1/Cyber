@@ -9,7 +9,7 @@ A Python 3.10+ standard-library, offline screening CLI for direct user messages 
 3. No `pip install` is needed. Run `python3 -m unittest discover -v`.
 4. Run `python3 -m firewall --help` to see the CLI. On Windows use `python` if `python3` is not available.
 5. Keep this project in a version-controlled folder. Copy `policy.example.json` to `policy.local.json` when customizing; do not modify the example unless intentionally changing the shared baseline. The CLI defaults to `policy.example.json` beside the package; use `--config policy.local.json` to select a local policy. The bundled example is not a universal production policy.
-6. Node.js 24 is the standard for tooling and CI; it is optional for running these Python examples and tests. If you use nvm, run `nvm use` in this folder, then `node --version` to verify major version 24. No npm installation is needed.
+6. Node.js 26.15.1 (LTS) is the standard for tooling and CI; it is optional for running these Python examples and tests. If you use nvm, run `nvm use` in this folder, then `node --version` to verify `v26.15.1`. No npm installation is needed.
 
 ## 2. Understand the trust boundary
 
