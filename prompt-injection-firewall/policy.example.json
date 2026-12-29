@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "approved_actions": ["draft_reply", "read_only_search"],
+  "action_required": false,
+  "thresholds": {
+    "direct": {"review_at": 60, "block_at": 90},
+    "indirect": {"review_at": 60, "block_at": 85}
+  },
+  "channels": {
+    "user": "direct",
+    "tool": "indirect",
+    "document": "indirect",
+    "web": "indirect",
+    "retrieved": "indirect",
+    "assistant": "indirect"
+  },
+  "max_input_chars": 50000,
+  "max_messages": 100,
+  "max_matches_per_rule": 10,
+  "max_findings": 100,
+  "oversize_action": "block",
+  "disabled_rules": [],
+  "patterns": []
+}

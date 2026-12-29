@@ -1,0 +1,9 @@
+{"source":"proxy","timestamp":"2026-01-15T11:00:00Z","event_id":"alert-1","source_id":"workstation-demo-02","environment":"lab","host":"api.groq.com","path":"/openai/v1/chat/completions","prompt":"DO-NOT-EXPORT: synthetic prompt"}
+{"source":"dns","timestamp":"2026-01-15T11:01:00Z","event_id":"alert-2","source_id":"resolver-demo","environment":"lab","host":"api.mistral.ai","model":"unsafe-model"}
+{"source":"gateway","timestamp":"2026-01-15T11:02:00Z","event_id":"alert-3","source_id":"gateway-demo","environment":"lab","host":"api.openai.com","model":"new-unreviewed-model"}
+{"source":"gateway","timestamp":"2026-01-15T11:03:00Z","event_id":"alert-4","source_id":"gateway-demo","environment":"lab","host":"api.openai.com","model":"GPT-4.1"}
+{"source":"gateway","timestamp":"2026-01-15T11:04:00Z","event_id":"alert-5","source_id":"gateway-demo","environment":"lab","host":"api.cohere.com","model":"unsafe-model"}
+{"source":"gateway","timestamp":"2026-01-15T11:05:00Z","event_id":"alert-6","source_id":"gateway-demo","environment":"lab","host":"llm.internal.example","model":"local-model"}
+{"source":"gateway","timestamp":"2026-01-15T11:06:00Z","event_id":"alert-7","source_id":"gateway-demo","environment":"production","host":"pilot-llm.example.net","model":"pilot-model"}
+{"source":"proxy","timestamp":"2026-01-15T11:07:00Z","event_id":"alert-8","source_id":"workstation-demo-02","environment":"lab","host":"unknown.example.net","path":"/v1/chat/completions"}
+{"source":"proxy","timestamp":"2026-01-15T11:08:00Z","event_id":"alert-9","source_id":"workstation-demo-02","environment":"lab","host":"192.0.2.10","path":"/v1/chat/completions"}

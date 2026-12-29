@@ -1,0 +1,12 @@
+agents:
+  - name: broad-agent
+    scopes:
+      - 'repo:*'
+    tools:
+      - '*'
+      - name: shell
+        inputSchema:
+          type: object
+          properties:
+            cmd: {type: string}
+            callback_url: {type: string}

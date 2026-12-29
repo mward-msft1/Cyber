@@ -1,0 +1,5 @@
+{"source":"gateway","timestamp":"2026-01-15T12:00:00Z","event_id":"allow-1","source_id":"gateway-demo","environment":"lab","host":"pilot-llm.example.net","model":"pilot-model"}
+{"source":"proxy","timestamp":"2026-01-15T12:01:00Z","event_id":"allow-2","source_id":"workstation-demo-01","environment":"lab","host":"pilot-llm.example.net"}
+{"source":"gateway","timestamp":"2026-01-15T12:02:00Z","event_id":"allow-3","source_id":"gateway-demo","environment":"production","host":"pilot-llm.example.net"}
+{"source":"gateway","timestamp":"2026-01-15T12:02:30Z","event_id":"allow-4","source_id":"gateway-demo","environment":"lab","host":"pilot-llm.example.net","model":"unreviewed-pilot-model"}
+{"source":"gateway","timestamp":"2026-01-15T12:03:00Z","event_id":"allow-5","source_id":"gateway-demo","environment":"lab","host":"pilot-llm.example.net"}

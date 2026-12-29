@@ -1,0 +1,7 @@
+{"source":"proxy","timestamp":"2026-01-15T10:00:00Z","event_id":"baseline-1","source_id":"workstation-demo-01","environment":"lab","host":"API.OPENAI.COM.","path":"/v1/chat/completions","prompt":"DO-NOT-EXPORT: synthetic prompt"}
+{"source":"gateway","timestamp":"2026-01-15T10:01:00Z","event_id":"baseline-2","source_id":"gateway-demo","environment":"lab","host":"api.openai.com","model":"gpt-4o-mini"}
+{"source":"gateway","timestamp":"2026-01-15T10:02:00Z","event_id":"baseline-3","source_id":"gateway-demo","environment":"lab","host":"api.anthropic.com","model":"claude-3-5-sonnet"}
+{"source":"dns","timestamp":"2026-01-15T10:03:00Z","event_id":"baseline-4","source_id":"resolver-demo","environment":"lab","host":"api.openai.com","model":"unsafe-model","query":"private.example"}
+{"source":"proxy","timestamp":"2026-01-15T10:04:00Z","event_id":"baseline-5","source_id":"workstation-demo-01","environment":"lab","host":"portal.internal.example","path":"/private"}
+{"source":"gateway","timestamp":"2026-01-15T10:05:00Z","event_id":"baseline-6","source_id":"gateway-demo","environment":"lab","host":"pilot-llm.example.net","model":"pilot-model"}
+{"source":"gateway","timestamp":"2026-01-15T10:06:00Z","event_id":"baseline-7","source_id":"gateway-demo","environment":"lab","url":"https://your-resource.openai.azure.com/openai/deployments/my-mini-deployment/chat/completions?api-version=2024-10-21&private=DO-NOT-EXPORT"}
