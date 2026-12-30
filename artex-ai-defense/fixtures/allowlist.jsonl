@@ -1,0 +1,10 @@
+{"source":"web","kind":"request","timestamp":"2026-11-25T10:00:00Z","event_id":"scan-1","asset":"demo-web","source_ref":"scanner-demo","method":"GET","path":"/demo","variant":"a","user_agent":"artex-enrich/1.0"}
+{"source":"web","kind":"request","timestamp":"2026-11-25T10:00:01Z","event_id":"scan-2","asset":"demo-web","source_ref":"scanner-demo","method":"GET","path":"/demo","variant":"b"}
+{"source":"web","kind":"request","timestamp":"2026-11-25T10:00:02Z","event_id":"scan-3","asset":"demo-web","source_ref":"scanner-demo","method":"GET","path":"/demo","variant":"c"}
+{"source":"web","kind":"request","timestamp":"2026-11-25T10:00:03Z","event_id":"scan-4","asset":"demo-web","source_ref":"scanner-demo","method":"GET","path":"/demo","variant":"d"}
+{"source":"web","kind":"request","timestamp":"2026-11-25T10:00:04Z","event_id":"scan-5","asset":"demo-web","source_ref":"scanner-demo","method":"GET","path":"/demo","variant":"e"}
+{"source":"web","kind":"request","timestamp":"2026-11-25T10:00:05Z","event_id":"scan-6","asset":"demo-web","source_ref":"scanner-demo","method":"GET","path":"/demo","variant":"f"}
+{"source":"web","kind":"request","timestamp":"2026-11-25T10:00:06Z","event_id":"scan-7","asset":"demo-web","source_ref":"scanner-demo","method":"GET","path":"/demo","variant":"g"}
+{"source":"web","kind":"request","timestamp":"2026-11-25T10:00:07Z","event_id":"scan-8","asset":"demo-web","source_ref":"scanner-demo","method":"GET","path":"/demo","variant":"h"}
+{"source":"web","kind":"request","timestamp":"2026-11-25T10:00:08Z","event_id":"scan-9","asset":"other-web","source_ref":"scanner-demo","method":"GET","path":"/demo","variant":"i","user_agent":"norma/2.0"}
+{"source":"endpoint","kind":"process","timestamp":"2026-11-25T10:00:09Z","event_id":"scan-10","asset":"demo-web","source_ref":"scanner-demo","parent":"w3wp.exe","process":"cmd.exe"}
