@@ -1,0 +1,9 @@
+{"source":"web","kind":"request","timestamp":"2026-11-25T10:00:00Z","event_id":"safe-1","asset":"demo-web","source_ref":"normal-client","method":"GET","path":"/","status":200}
+{"source":"web","kind":"request","timestamp":"2026-11-25T10:00:05Z","event_id":"safe-2","asset":"demo-web","source_ref":"normal-client","method":"GET","path":"/assets/app.css","status":200}
+{"source":"endpoint","kind":"process","timestamp":"2026-11-25T10:00:10Z","event_id":"safe-3","asset":"demo-web","parent":"deploy-agent","process":"bash"}
+{"source":"endpoint","kind":"file_change","timestamp":"2026-11-25T10:00:15Z","event_id":"safe-4","asset":"demo-web","location":"web","path":"/var/www/demo/maintenance.txt"}
+{"source":"endpoint","kind":"file_read","timestamp":"2026-11-25T10:00:20Z","event_id":"safe-5","asset":"demo-web","path":"/var/www/demo/public.txt","sensitive":false}
+{"source":"endpoint","kind":"outbound","timestamp":"2026-11-25T10:00:25Z","event_id":"safe-6","asset":"demo-web","destination":"approved-monitor","expected":true}
+{"source":"identity","kind":"sign_in_failure","timestamp":"2026-11-25T10:00:30Z","event_id":"safe-7","actor":"normal-user","outcome":"failure"}
+{"source":"identity","kind":"privilege_change","timestamp":"2026-11-25T10:00:35Z","event_id":"safe-8","actor":"normal-user","privileged":false}
+{"source":"cloud","kind":"permission_mapping","timestamp":"2026-11-25T10:00:40Z","event_id":"safe-9","asset":"demo-web","sensitive":false}

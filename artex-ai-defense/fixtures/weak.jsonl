@@ -1,0 +1,2 @@
+{"source":"web","kind":"request","timestamp":"2026-11-25T10:00:00Z","event_id":"weak-1","asset":"demo-web","source_ref":"unknown-client","method":"GET","path":"/","user_agent":"artex-enrich/1.0"}
+{"source":"web","kind":"request","timestamp":"2026-11-25T10:00:01Z","event_id":"weak-2","asset":"other-web","source_ref":"unknown-client","method":"GET","path":"/","user_agent":"norma/2.0"}
